@@ -1,6 +1,8 @@
 # 🐂 BullRun
 ### Virtual Stock Trading and Portfolio Simulator
 
+![BullRun bull and market logo](docs/bullrun-logo.png)
+
 Practice trading stocks with virtual money. Learn how the market works without risking real money.
 
 ![Java](https://img.shields.io/badge/Java-21-orange?logo=openjdk)

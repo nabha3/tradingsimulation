@@ -6,6 +6,7 @@ import java.awt.BorderLayout;
 import java.awt.Color;
 import java.awt.Font;
 import java.awt.Dimension;
+import java.awt.FlowLayout;
 import java.awt.GridBagLayout;
 import java.awt.GridLayout;
 import java.awt.event.ActionEvent;
@@ -46,6 +47,7 @@ public class LoginFrame extends JFrame {
     // Builds a calm, centered sign-in card with clear account actions.
     private void buildScreen() {
         setTitle("BullRun | Sign in");
+        setIconImage(BullRunLogo.image(128));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         getContentPane().setBackground(UITheme.BACKGROUND);
 
@@ -53,16 +55,20 @@ public class LoginFrame extends JFrame {
         page.setBackground(UITheme.BACKGROUND);
         page.setBorder(BorderFactory.createEmptyBorder(28, 32, 28, 32));
 
-        JPanel brand = new JPanel(new GridLayout(0, 1, 0, 5));
+        JPanel brand = new JPanel(new BorderLayout(0, 5));
         brand.setOpaque(false);
+        JPanel brandLine = new JPanel(new FlowLayout(FlowLayout.CENTER, 10, 0));
+        brandLine.setOpaque(false);
+        brandLine.add(new JLabel(new BullRunLogo(44)));
         JLabel title = new JLabel("BullRun", SwingConstants.CENTER);
         title.setFont(new Font("SansSerif", Font.BOLD, 30));
         title.setForeground(UITheme.TEXT);
+        brandLine.add(title);
         JLabel subtitle = new JLabel("Your virtual market, one clear view", SwingConstants.CENTER);
         subtitle.setFont(new Font("SansSerif", Font.PLAIN, 14));
         subtitle.setForeground(UITheme.MUTED);
-        brand.add(title);
-        brand.add(subtitle);
+        brand.add(brandLine, BorderLayout.CENTER);
+        brand.add(subtitle, BorderLayout.SOUTH);
         page.add(brand, BorderLayout.NORTH);
 
         JPanel card = UITheme.surface();

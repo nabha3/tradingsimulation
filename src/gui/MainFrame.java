@@ -103,6 +103,7 @@ public class MainFrame extends JFrame implements MarketListener {
     // Creates the header, the tabbed pane and the status line.
     private void buildScreen() {
         setTitle("BullRun - " + user.getRole());
+        setIconImage(BullRunLogo.image(128));
         setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         setLayout(new BorderLayout());
         getContentPane().setBackground(UITheme.BACKGROUND);
@@ -125,6 +126,14 @@ public class MainFrame extends JFrame implements MarketListener {
                 BorderFactory.createMatteBorder(0, 0, 1, 0, UITheme.BORDER),
                 BorderFactory.createEmptyBorder(14, 22, 14, 22)));
         header.add(headerLabel, BorderLayout.CENTER);
+        JPanel brand = new JPanel(new FlowLayout(FlowLayout.LEFT, 9, 0));
+        brand.setOpaque(false);
+        brand.add(new JLabel(new BullRunLogo(36)));
+        JLabel brandName = new JLabel("BullRun");
+        brandName.setFont(new Font("SansSerif", Font.BOLD, 17));
+        brandName.setForeground(UITheme.TEXT);
+        brand.add(brandName);
+        header.add(brand, BorderLayout.WEST);
         header.add(logoutButton, BorderLayout.EAST);
         add(header, BorderLayout.NORTH);
 
